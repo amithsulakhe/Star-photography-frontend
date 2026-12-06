@@ -1,13 +1,14 @@
-import Image from "next/image";
-import Link from "next/link";
-import { apiGet } from "../../lib/api";
-import { money } from "../../lib/format";
+import { Link } from "react-router-dom";
+import Loading from "../components/Loading";
+import { money } from "../lib/format";
+import { useApi, usePageTitle } from "../lib/useApi";
 
-export const dynamic = "force-dynamic";
-export const metadata = { title: "Experiences" };
+export default function Experiences() {
+  const { data, loading } = useApi("/api/services");
+  usePageTitle("Experiences");
+  const services = data || [];
 
-export default async function ExperiencesPage() {
-  const services = (await apiGet("/api/services")) || [];
+  if (loading) return <Loading />;
 
   return (
     <div className="page">
@@ -23,7 +24,7 @@ export default async function ExperiencesPage() {
         {services.map((service, index) => (
           <article className={`exp ${index % 2 ? "exp--flip" : ""}`} key={service.slug}>
             <div className="exp-media frame frame--wide">
-              <Image src={service.image} alt={service.name} fill sizes="(max-width: 900px) 100vw, 50vw" className="frame-img" />
+              <img src={service.image} alt={service.name} className="frame-img" />
             </div>
             <div className="exp-copy">
               <p className="kicker">{service.kicker}</p>
@@ -39,7 +40,7 @@ export default async function ExperiencesPage() {
                 ))}
               </ul>
               <p>
-                <Link className="text-link" href="/book">
+                <Link className="text-link" to="/book">
                   Request this night
                 </Link>
               </p>

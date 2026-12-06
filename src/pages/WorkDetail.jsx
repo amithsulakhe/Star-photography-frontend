@@ -1,35 +1,24 @@
-import Image from "next/image";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { apiGet } from "../../../lib/api";
-import { categoryLabel } from "../../../lib/format";
+import { Link, useParams } from "react-router-dom";
+import Loading from "../components/Loading";
+import NotFound from "./NotFound";
+import { categoryLabel } from "../lib/format";
+import { useApi, usePageTitle } from "../lib/useApi";
 
-export const dynamic = "force-dynamic";
+export default function WorkDetail() {
+  const { slug } = useParams();
+  const { data, loading } = useApi(slug ? `/api/gallery/${slug}` : null);
+  usePageTitle(data?.item?.title || (loading ? "Photograph" : "Off the map"));
 
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
-  const data = await apiGet(`/api/gallery/${slug}`);
-  return { title: data?.item?.title || "Photograph" };
-}
+  if (loading) return <Loading />;
+  if (!data?.item) return <NotFound />;
 
-export default async function WorkDetailPage({ params }) {
-  const { slug } = await params;
-  const data = await apiGet(`/api/gallery/${slug}`);
-  if (!data?.item) notFound();
   const { item, prev, next } = data;
 
   return (
     <div className="page">
       <div className="wrap detail">
         <div className={`frame frame--${item.frame || "wide"}`}>
-          <Image
-            src={item.image}
-            alt={item.title}
-            fill
-            priority
-            sizes="(max-width: 900px) 100vw, 62vw"
-            className="frame-img"
-          />
+          <img src={item.image} alt={item.title} className="frame-img" />
         </div>
         <div className="detail-copy">
           <p className="eyebrow">{categoryLabel(item.category)}</p>
@@ -50,7 +39,7 @@ export default async function WorkDetailPage({ params }) {
           </ul>
           <p className="story">{item.story}</p>
           <p>
-            <Link className="text-link" href="/book">
+            <Link className="text-link" to="/book">
               Commission a night like this
             </Link>
           </p>
@@ -58,7 +47,7 @@ export default async function WorkDetailPage({ params }) {
       </div>
       <div className="wrap pager">
         {prev ? (
-          <Link href={`/work/${prev.slug}`}>
+          <Link to={`/work/${prev.slug}`}>
             <small>Previous</small>
             <strong>{prev.title}</strong>
           </Link>
@@ -66,7 +55,7 @@ export default async function WorkDetailPage({ params }) {
           <span />
         )}
         {next ? (
-          <Link href={`/work/${next.slug}`}>
+          <Link to={`/work/${next.slug}`}>
             <small>Next</small>
             <strong>{next.title}</strong>
           </Link>

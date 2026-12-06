@@ -1,8 +1,8 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import Photograph from "../components/Photograph";
-import { apiGet } from "../lib/api";
+import Loading from "../components/Loading";
 import { money } from "../lib/format";
+import { useApi, usePageTitle } from "../lib/useApi";
 
 const HERO = "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=2400&q=80";
 const CLOSE = "https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?auto=format&fit=crop&w=2000&q=80";
@@ -18,19 +18,21 @@ const STEPS = [
 
 const PLACES = ["Atacama", "Ladakh", "Iceland", "NamibRand", "Big Bend", "Isle of Skye", "Wadi Rum", "Mauna Kea"];
 
-export const dynamic = "force-dynamic";
+export default function Home() {
+  const { data, loading } = useApi("/api/home");
+  usePageTitle();
 
-export default async function HomePage() {
-  const data = (await apiGet("/api/home")) || { gallery: [], services: [], testimonials: [] };
-  const gallery = data.gallery || [];
-  const services = data.services || [];
-  const testimonials = data.testimonials || [];
+  if (loading) return <Loading />;
+
+  const gallery = data?.gallery || [];
+  const services = data?.services || [];
+  const testimonials = data?.testimonials || [];
   const [lead, ...rest] = testimonials;
 
   return (
     <>
       <section className="hero">
-        <Image src={HERO} alt="The Milky Way over a dark mountain ridge" fill priority className="hero-media" />
+        <img src={HERO} alt="The Milky Way over a dark mountain ridge" className="hero-media" />
         <div className="hero-shade" />
         <div className="hero-copy">
           <p className="eyebrow">Night studio</p>
@@ -43,10 +45,10 @@ export default async function HomePage() {
             Private star photography for travelers, couples, and collectors. We plan the moon, drive into real darkness, and stay out after the world goes quiet.
           </p>
           <div className="hero-actions">
-            <Link className="btn btn--solid" href="/work">
+            <Link className="btn btn--solid" to="/work">
               View the work
             </Link>
-            <Link className="btn" href="/book">
+            <Link className="btn" to="/book">
               Book a night
             </Link>
           </div>
@@ -88,7 +90,7 @@ export default async function HomePage() {
           <div className="section-head">
             <p className="eyebrow">Selected work</p>
             <h2>From the archive.</h2>
-            <Link className="text-link" href="/work">
+            <Link className="text-link" to="/work">
               All nights
             </Link>
           </div>
@@ -98,7 +100,7 @@ export default async function HomePage() {
             <div className="mosaic">
               {gallery.slice(0, 6).map((item, index) => (
                 <div className={CELLS[index]} key={item.slug}>
-                  <Photograph item={item} variant="overlay" priority={index === 0} />
+                  <Photograph item={item} variant="overlay" />
                 </div>
               ))}
             </div>
@@ -111,12 +113,12 @@ export default async function HomePage() {
           <div className="section-head">
             <p className="eyebrow">Experiences</p>
             <h2>Ways to spend a night.</h2>
-            <Link className="text-link" href="/experiences">
+            <Link className="text-link" to="/experiences">
               Details
             </Link>
           </div>
           {services.map((service, index) => (
-            <Link className="experience-row" href="/experiences" key={service.slug}>
+            <Link className="experience-row" to="/experiences" key={service.slug}>
               <span>0{index + 1}</span>
               <h3>{service.name}</h3>
               <p>{service.summary}</p>
@@ -183,12 +185,12 @@ export default async function HomePage() {
       </section>
 
       <section className="close">
-        <Image src={CLOSE} alt="Stars over still water" fill className="frame-img" />
+        <img src={CLOSE} alt="Stars over still water" className="frame-img" />
         <div className="close-shade" />
         <div className="wrap close-copy">
           <p className="eyebrow">Commissions</p>
           <h2>Tell us when the moon is gone.</h2>
-          <Link className="btn btn--solid" href="/book">
+          <Link className="btn btn--solid" to="/book">
             Reserve a night
           </Link>
         </div>

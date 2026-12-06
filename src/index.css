@@ -1,4 +1,6 @@
 :root {
+  --font-serif: "Cormorant Garamond";
+  --font-sans: "Outfit";
   --bg: #0b0c0f;
   --bg-raised: #14161c;
   --ink: #f4f0e8;
@@ -189,10 +191,16 @@ h3 { margin: 0; }
   overflow: hidden;
 }
 
-.hero-media {
+.hero-media,
+.frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  animation: drift 32s ease-out forwards;
 }
+
+.hero-media { animation: drift 32s ease-out forwards; }
 
 .hero-shade {
   position: absolute;
@@ -321,7 +329,7 @@ h3 { margin: 0; }
 .frame--tall { aspect-ratio: 3 / 4; }
 .frame--square { aspect-ratio: 1; }
 
-.frame-img { object-fit: cover; transition: transform 1.1s ease; }
+.frame-img { transition: transform 1.1s ease; }
 
 .shot a:hover .frame-img { transform: scale(1.045); }
 

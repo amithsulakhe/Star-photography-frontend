@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
@@ -13,15 +13,15 @@ export default function Footer() {
         </div>
         <div>
           <p className="eyebrow">Visit</p>
-          <Link href="/work">The archive</Link>
-          <Link href="/experiences">Experiences</Link>
-          <Link href="/studio">The studio</Link>
-          <Link href="/book">Reserve a night</Link>
+          <Link to="/work">The archive</Link>
+          <Link to="/experiences">Experiences</Link>
+          <Link to="/studio">The studio</Link>
+          <Link to="/book">Reserve a night</Link>
         </div>
         <div>
           <p className="eyebrow">Desk</p>
-          <Link href="/contact">Write to us</Link>
-          <Link href="/desk">Studio desk</Link>
+          <Link to="/contact">Write to us</Link>
+          <Link to="/desk">Studio desk</Link>
           <p className="footer-note">Messages and reservations are kept in the desk, not lost in an inbox.</p>
         </div>
       </div>

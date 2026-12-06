@@ -1,5 +1,3 @@
-"use client";
-
 import { useMemo, useState } from "react";
 import Photograph from "./Photograph";
 import { FILTERS } from "../lib/format";

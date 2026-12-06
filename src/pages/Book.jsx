@@ -1,11 +1,12 @@
-import BookingForm from "../../components/BookingForm";
-import { apiGet } from "../../lib/api";
+import BookingForm from "../components/BookingForm";
+import Loading from "../components/Loading";
+import { useApi, usePageTitle } from "../lib/useApi";
 
-export const dynamic = "force-dynamic";
-export const metadata = { title: "Book" };
+export default function Book() {
+  const { data, loading } = useApi("/api/services");
+  usePageTitle("Book");
 
-export default async function BookPage() {
-  const services = (await apiGet("/api/services")) || [];
+  if (loading) return <Loading />;
 
   return (
     <div className="page">
@@ -20,7 +21,7 @@ export default async function BookPage() {
             A thirty percent retainer holds the date. Travel is quoted before you pay it. Weather that closes the sky moves the night. It does not keep the fee.
           </p>
         </div>
-        <BookingForm services={services} />
+        <BookingForm services={data || []} />
       </div>
     </div>
   );

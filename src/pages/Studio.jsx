@@ -1,4 +1,4 @@
-export const metadata = { title: "Studio" };
+import { usePageTitle } from "../lib/useApi";
 
 const PRINCIPLES = [
   ["Dark, or not at all", "We work where the sky is actually dark. A scenic overlook under a town glow is a different photograph, and we will say so."],
@@ -12,7 +12,9 @@ const NOTES = [
   ["What you receive", "A private gallery, edited down. Files you can print. Advice on size and paper if a frame deserves a wall."],
 ];
 
-export default function StudioPage() {
+export default function Studio() {
+  usePageTitle("Studio");
+
   return (
     <div className="page">
       <div className="wrap">

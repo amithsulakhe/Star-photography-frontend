@@ -1,11 +1,13 @@
-import GalleryExplorer from "../../components/GalleryExplorer";
-import { apiGet } from "../../lib/api";
+import GalleryExplorer from "../components/GalleryExplorer";
+import Loading from "../components/Loading";
+import { useApi, usePageTitle } from "../lib/useApi";
 
-export const dynamic = "force-dynamic";
-export const metadata = { title: "Work" };
+export default function Work() {
+  const { data, loading } = useApi("/api/gallery");
+  usePageTitle("Work");
+  const items = data || [];
 
-export default async function WorkPage() {
-  const items = (await apiGet("/api/gallery")) || [];
+  if (loading) return <Loading />;
 
   return (
     <div className="page">

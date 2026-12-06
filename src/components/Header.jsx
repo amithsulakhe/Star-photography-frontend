@@ -1,8 +1,5 @@
-"use client";
-
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router-dom";
 
 const LINKS = [
   ["/work", "Work"],
@@ -20,7 +17,7 @@ function Mark() {
 }
 
 export default function Header() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const home = pathname === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -47,7 +44,7 @@ export default function Header() {
 
   return (
     <header className={`site-header ${solid ? "is-solid" : ""}`}>
-      <Link href="/" className="brand" aria-label="Star Photography, home">
+      <Link to="/" className="brand" aria-label="Star Photography, home">
         <Mark />
         <span>
           Star
@@ -66,12 +63,12 @@ export default function Header() {
         {LINKS.map(([href, label]) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
-            <Link key={href} href={href} className={active ? "is-active" : undefined}>
+            <Link key={href} to={href} className={active ? "is-active" : undefined}>
               {label}
             </Link>
           );
         })}
-        <Link className="btn btn--solid" href="/book">
+        <Link className="btn btn--solid" to="/book">
           Book a night
         </Link>
       </nav>

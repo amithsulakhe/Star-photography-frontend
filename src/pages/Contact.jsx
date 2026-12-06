@@ -1,8 +1,9 @@
-import ContactForm from "../../components/ContactForm";
+import ContactForm from "../components/ContactForm";
+import { usePageTitle } from "../lib/useApi";
 
-export const metadata = { title: "Contact" };
+export default function Contact() {
+  usePageTitle("Contact");
 
-export default function ContactPage() {
   return (
     <div className="page">
       <div className="wrap split">
