@@ -42,7 +42,7 @@ export default function Home() {
             <em>held still.</em>
           </h1>
           <p className="lede">
-            Private star photography for travelers, couples, and collectors. We plan the moon, drive into real darkness, and stay out after the world goes quiet.
+            Private stars photography for travelers, couples, and collectors. We plan the moon, drive into real darkness, and stay out after the world goes quiet.
           </p>
           <div className="hero-actions">
             <Link className="btn btn--solid" to="/work">
